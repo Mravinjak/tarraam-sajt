@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarraam — predmeti od masivnog drveta</title>
+<meta name="description" content="Tarraam: kutije, šahovski setovi, vješalice i namještaj od masivnog drveta, rađeni po narudžbi iz nacrta.">
+<meta property="og:title" content="Tarraam — predmeti od masivnog drveta">
+<meta property="og:description" content="Kutije, šahovski setovi, vješalice i namještaj od masivnog drveta, po narudžbi.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f0e8; --paper:#fbf8f3; --ink:#2b2219; --muted:#6f6254; --line:#e2d8ca;
+    --wood:#9a5b2a; --wood-dark:#6e3f1c; --dark:#211a14;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;letter-spacing:-.01em}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--wood)}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+  header.solid{background:rgba(245,240,232,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:.12em;text-decoration:none;color:#fff;transition:color .3s}
+  header.solid .logo{color:var(--ink)}
+  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+  .nav ul a{text-decoration:none;font-size:14px;font-weight:500;color:#fff;opacity:.9;transition:color .3s}
+  header.solid .nav ul a{color:var(--ink)}
+  .nav .cta{padding:9px 18px;border:1px solid currentColor;border-radius:999px}
+
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,9,.72) 0%,rgba(20,14,9,.35) 45%,rgba(20,14,9,0) 75%),linear-gradient(180deg,rgba(20,14,9,.4) 0%,rgba(20,14,9,0) 30%,rgba(20,14,9,.45) 100%)}
+  .hero .wrap{position:relative;z-index:1;padding-bottom:72px;width:100%}
+  .hero h1{font-size:clamp(40px,6.4vw,84px);max-width:13ch}
+  .hero p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:20px 0 32px;opacity:.92}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+  .btn:hover{background:#fff}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);margin-left:10px}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .btn.dark{background:var(--ink);color:var(--paper)}
+  .btn.dark:hover{background:var(--wood-dark)}
+
+  section{padding:112px 0}
+  .intro{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start}
+  .intro h2{font-size:clamp(30px,3.6vw,46px)}
+  .intro p{font-size:18px;color:var(--muted);margin:0 0 16px}
+
+  /* works */
+  #radovi{padding-top:0}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px;border-top:1px solid var(--line);padding-top:40px}
+  .section-head h2{font-size:clamp(30px,3.6vw,46px)}
+  .section-head p{color:var(--muted);max-width:38ch;margin:0}
+  .work{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;margin-bottom:120px}
+  .work:last-child{margin-bottom:0}
+  .work.flip .media{order:2}
+  .media .main{border-radius:6px;overflow:hidden;background:#ddd}
+  .media .main img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .8s ease}
+  .media .main:hover img{transform:scale(1.03)}
+  .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .thumbs img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+  .work h3{font-size:clamp(28px,3vw,40px);margin:10px 0 16px}
+  .work p{color:var(--muted);margin:0 0 20px}
+  .specs{list-style:none;padding:0;margin:0 0 28px;border-top:1px solid var(--line)}
+  .specs li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .specs li span:first-child{color:var(--muted)}
+  .specs li span:last-child{text-align:right;font-weight:500}
+  .link{font-weight:600;text-decoration:none;border-bottom:1px solid var(--wood);padding-bottom:2px;color:var(--wood-dark)}
+  .link:hover{color:var(--wood)}
+
+  /* board band */
+  .board{background:var(--dark);color:#efe6da;padding:96px 0}
+  .board .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .board h2{font-size:clamp(28px,3.2vw,42px);margin-top:10px}
+  .board p{color:#c4b6a5;margin:18px 0 0;max-width:46ch}
+  .board .eyebrow{color:#d8a873}
+  .board img{border-radius:4px}
+  .board figcaption{font-size:13px;color:#9c8e7d;margin-top:12px}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:28px 24px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:15px;color:var(--wood);display:block;margin-bottom:28px}
+  .step h3{font-size:22px;margin-bottom:10px}
+  .step p{color:var(--muted);font-size:15px;margin:0}
+
+  /* order */
+  #narudzba{background:var(--paper);border-top:1px solid var(--line)}
+  .order{display:grid;grid-template-columns:1fr 1.15fr;gap:64px}
+  .order h2{font-size:clamp(30px,3.6vw,46px);margin:10px 0 18px}
+  .order > div > p{color:var(--muted);font-size:17px}
+  .contacts{margin-top:32px;display:grid;gap:12px}
+  .contacts a{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:500}
+  .contacts svg{width:20px;height:20px;color:var(--wood)}
+  form{display:grid;gap:16px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+  input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--wood);outline-offset:-1px;border-color:transparent}
+  textarea{min-height:130px;resize:vertical}
+  .send{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .hint{font-size:13px;color:var(--muted);margin:0}
+
+  footer{background:var(--dark);color:#a99a88;padding:40px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer .logo{color:#efe6da;font-size:18px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    section{padding:80px 0}
+    .intro,.work,.board .wrap,.order{grid-template-columns:1fr;gap:32px}
+    .work.flip .media{order:0}
+    .work{margin-bottom:88px}
+    .steps{grid-template-columns:1fr 1fr}
+    .section-head{flex-direction:column;align-items:start}
+  }
+  @media (max-width:640px){
+    .nav ul li:not(:last-child){display:none}
+    .steps,.row{grid-template-columns:1fr}
+    .hero .wrap{padding-bottom:48px}
+    .btn.ghost{margin:10px 0 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .media .main img{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#">TARRAAM</a>
+    <ul>
+      <li><a href="#radovi">Radovi</a></li>
+      <li><a href="#kako">Kako radimo</a></li>
+      <li><a class="cta" href="#narudzba">Narudžba</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="img/hero.jpg" alt="Otvorena kutija za nakit od oraha s ogledalom, ladicama i vratima za ogrlice" fetchpriority="high">
+  <div class="wrap">
+    <h1>Predmeti od masivnog drveta, rađeni po mjeri</h1>
+    <p>Kutije, šahovski setovi, vješalice i namještaj. Svaki komad počinje nacrtom i završava se u radionici, ručno.</p>
+    <a class="btn" href="#radovi">Pogledaj radove</a><a class="btn ghost" href="#narudzba">Pošalji ideju</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap intro reveal">
+    <h2>Drvo koje se vidi, spojevi koji traju.</h2>
+    <div>
+      <p>Tarraam radi s masivnim drvetom: orahom, javorom, hrastom, bukvom i smrekom. Biramo daske po godovima, režemo ih redom i slažemo tako da šara teče kroz cijeli predmet.</p>
+      <p>Prije nego što zarežemo, dobiješ 3D nacrt i vizualizaciju, pa znaš kako će komad izgledati i koliko je velik. Mjere, drvo i završnu obradu prilagođavamo tvom prostoru.</p>
+    </div>
+  </div>
+</section>
+
+<section id="radovi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Radovi</h2>
+      <p>Svaki se može naručiti, u istom ili drugom drvetu i u drugim mjerama.</p>
+    </div>
+
+    <article class="work reveal">
+      <div class="media">
+        <div class="main"><img src="img/kutija.jpg" alt="Zatvorena kutija za nakit od oraha na stolu" loading="lazy"></div>
+        <div class="thumbs">
+          <img src="img/kutija-prstenje.jpg" alt="Pretinac s baršunastim jastučićima za prstenje" loading="lazy">
+          <img src="img/kutija-ladice.jpg" alt="Mesingana dugmad na zaobljenim ladicama" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Orah · baršun · mesing</span>
+        <h3>Kutija za nakit</h3>
+        <p>Mali ormarić za sav nakit na jednom mjestu. Ispod poklopca s ogledalom je pretinac za prstenje koji se zaključava, ispod njega tri ladice, a sa strane se otvaraju dvoja vrata za ogrlice i naušnice.</p>
+        <ul class="specs">
+          <li><span>Mjere</span><span>253 × 180 × 197 mm</span></li>
+          <li><span>Drvo</span><span>Masivni orah, uljni lak (svilenkasti mat)</span></li>
+          <li><span>Unutra</span><span>Bež baršun, ogledalo s brušenim ivicama</span></li>
+          <li><span>Okov</span><span>Mesing, bravica s ključem</span></li>
+        </ul>
+        <a class="link" href="#narudzba" data-item="Kutija za nakit">Pitaj za kutiju →</a>
+      </div>
+    </article>
+
+    <article class="work flip reveal">
+      <div class="media">
+        <div class="main"><img src="img/sah.jpg" alt="Šahovske figure od javora i oraha na drvenoj tabli" loading="lazy"></div>
+        <div class="thumbs">
+          <img src="img/sah-kralj.jpg" alt="Kralj od javora i kralj od oraha" loading="lazy">
+          <img src="img/sah-skakac.jpg" alt="Skakač od javora i skakač od oraha" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Javor · orah</span>
+        <h3>Šahovski set</h3>
+        <p>Svijetle figure od javora, tamne od oraha, i tabla u istim drvima. Godovi idu uzduž svake figure, pa kralj, dama i skakač imaju šaru koja se ne ponavlja.</p>
+        <ul class="specs">
+          <li><span>Figure</span><span>32, javor i orah</span></li>
+          <li><span>Tabla</span><span>Javor i orah, masiv</span></li>
+          <li><span>Završna obrada</span><span>Ulje, mat</span></li>
+        </ul>
+        <a class="link" href="#narudzba" data-item="Šahovski set">Pitaj za šahovski set →</a>
+      </div>
+    </article>
+
+    <article class="work reveal">
+      <div class="media">
+        <div class="main"><img src="img/vjesalica.jpg" alt="Vješalica od smreke sa živom ivicom i otvorenim kukama na zidu" loading="lazy"></div>
+        <div class="thumbs">
+          <img src="img/vjesalica-detalj.jpg" alt="Preklopna kuka izlazi iz linije daske" loading="lazy">
+          <img src="img/vjesalica-spoj.jpg" alt="Rastavljeni komadi sa skrivenom čeličnom šipkom" loading="lazy">
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Smreka · živa ivica</span>
+        <h3>Vješalica iz jedne daske</h3>
+        <p>Smrekova daska izrezana na 27 komada i složena natrag istim redom. Svaku od 13 kuka preklopiš naprijed kad ti treba; kad je vratiš, nestane u liniji daske.</p>
+        <ul class="specs">
+          <li><span>Mjere</span><span>115,2 × 14,3–16,6 × 4 cm</span></li>
+          <li><span>Materijal</span><span>Smreka, bukva, čelik</span></li>
+          <li><span>Završna obrada</span><span>Tikovo ulje, mat</span></li>
+          <li><span>Montaža</span><span>Skrivena francuska letva</span></li>
+        </ul>
+        <a class="link" href="#narudzba" data-item="Vješalica iz jedne daske">Pitaj za vješalicu →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="board">
+  <div class="wrap">
+    <figure class="reveal" style="margin:0">
+      <img src="img/vjesalica-daska.jpg" alt="Smrekova daska sa živom ivicom prije rezanja" loading="lazy">
+      <figcaption>Daska za vješalicu prije rezanja: 1200 × 260 × 20 mm.</figcaption>
+    </figure>
+    <div class="reveal">
+      <span class="eyebrow">Iz jedne daske</span>
+      <h2>Nijedna dva komada nisu ista.</h2>
+      <p>Svaka daska ima svoju ivicu i svoje godove. Zato se gotov komad uvijek malo razlikuje od slike, i zato je samo tvoj. Slike na ovoj stranici su vizualizacije iz nacrta.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kako">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Kako radimo</h2>
+      <p>Od fotografije ili skice do gotovog komada na zidu ili stolu.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Ideja</h3><p>Pošalji fotografiju, skicu, mjere ili samo opis onoga što ti treba.</p></div>
+      <div class="step reveal"><h3>Nacrt</h3><p>Dobiješ 3D nacrt, vizualizaciju i ponudu, pa zajedno doradimo mjere, drvo i obradu.</p></div>
+      <div class="step reveal"><h3>Izrada</h3><p>Biramo daske, režemo po krojnoj listi, spajamo, brusimo i uljimo.</p></div>
+      <div class="step reveal"><h3>Isporuka</h3><p>Komad stiže spreman za upotrebu, s uputom za montažu i njegu drveta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="narudzba">
+  <div class="wrap order">
+    <div class="reveal">
+      <span class="eyebrow">Narudžba i upit</span>
+      <h2>Reci nam šta ti treba.</h2>
+      <p>Opiši komad, mjere i prostor. Javljamo se s prijedlogom, cijenom i rokom izrade.</p>
+      <div class="contacts" id="contacts"></div>
+    </div>
+    <form class="reveal" id="form" novalidate>
+      <div class="row">
+        <label>Ime<input name="ime" autocomplete="name" required></label>
+        <label>Telefon ili email<input name="kontakt" autocomplete="email" required></label>
+      </div>
+      <label>Šta te zanima
+        <select name="predmet">
+          <option>Nešto po mjeri</option>
+          <option>Kutija za nakit</option>
+          <option>Šahovski set</option>
+          <option>Vješalica iz jedne daske</option>
+        </select>
+      </label>
+      <label>Opis, mjere, drvo<textarea name="poruka" placeholder="Npr. polica za hodnik, 120 cm široka, hrast..."></textarea></label>
+      <div class="send">
+        <button class="btn dark" type="submit" data-via="whatsapp">Pošalji na WhatsApp</button>
+        <button class="btn" type="submit" data-via="email" style="border:1px solid var(--line)">Pošalji emailom</button>
+      </div>
+      <p class="hint" id="hint">Poruka se otvara u tvojoj aplikaciji, gotova za slanje. Fotografije i skice dodaj tamo.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">TARRAAM</span>
+    <span>Predmeti od masivnog drveta · po narudžbi</span>
+    <span>© <span id="year"></span> Tarraam</span>
+  </div>
+</footer>
+
+<script>
+  /* ====== UPIŠI SVOJE KONTAKTE OVDJE ======
+     whatsapp: broj u međunarodnom formatu, samo cifre (npr. 387xxxxxxxx)
+     Prazno polje se ne prikazuje na stranici. */
+  const KONTAKT = {
+    whatsapp:  "38670604030",
+    email:     "babic.velid@tarraam.si",
+    instagram: "tarraam.si",   // samo korisničko ime, bez @
+    mjesto:    ""    // npr. grad
+  };
+
+  const icons = {
+    whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/></svg>',
+    email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
+    mjesto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>'
+  };
+  const c = document.getElementById('contacts');
+  const add = (k, href, text) => { if (!KONTAKT[k]) return; const a = document.createElement(href ? 'a' : 'span');
+    if (href) { a.href = href; if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } }
+    a.style.cssText = 'display:flex;gap:12px;align-items:center;font-weight:500;text-decoration:none';
+    a.innerHTML = icons[k] + '<span></span>'; a.lastChild.textContent = text; c.appendChild(a); };
+  add('whatsapp', 'https://wa.me/' + KONTAKT.whatsapp, '+' + KONTAKT.whatsapp.replace(/^(\d{3})(\d{2})(\d{3})(\d{3})$/, '$1 $2 $3 $4'));
+  add('email', 'mailto:' + KONTAKT.email, KONTAKT.email);
+  add('instagram', 'https://instagram.com/' + KONTAKT.instagram, '@' + KONTAKT.instagram);
+  add('mjesto', null, KONTAKT.mjesto);
+
+  // Hide send buttons that have no contact behind them
+  document.querySelectorAll('[data-via]').forEach(b => { if (!KONTAKT[b.dataset.via]) b.style.display = 'none'; });
+  if (!KONTAKT.whatsapp && !KONTAKT.email) document.getElementById('hint').textContent = 'Kontakt još nije upisan.';
+
+  // "Pitaj za ..." links preselect the product
+  const form = document.getElementById('form');
+  document.querySelectorAll('[data-item]').forEach(a => a.addEventListener('click', () => { form.predmet.value = a.dataset.item; }));
+
+  let via = 'whatsapp';
+  document.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () => via = b.dataset.via));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.ime.value.trim() || !form.kontakt.value.trim()) { (form.ime.value.trim() ? form.kontakt : form.ime).focus(); return; }
+    const txt = `Zdravo, ja sam ${form.ime.value.trim()}.\nZanima me: ${form.predmet.value}\n\n${form.poruka.value.trim()}\n\nKontakt: ${form.kontakt.value.trim()}`;
+    if (via === 'whatsapp') window.open('https://wa.me/' + KONTAKT.whatsapp + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    else location.href = 'mailto:' + KONTAKT.email + '?subject=' + encodeURIComponent('Upit: ' + form.predmet.value) + '&body=' + encodeURIComponent(txt);
+  });
+
+  // Header background after scrolling past the hero
+  const header = document.getElementById('top');
+  const onScroll = () => header.classList.toggle('solid', scrollY > innerHeight * 0.6);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Fade in sections
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
