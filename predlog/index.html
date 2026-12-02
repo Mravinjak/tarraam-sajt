@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="bs">
+<html lang="sl">
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tarraam — predmeti od masivnog drveta</title>
-<meta name="description" content="Tarraam: kutije, šahovski setovi, vješalice i namještaj od masivnog drveta, rađeni po narudžbi iz nacrta.">
-<meta property="og:title" content="Tarraam — predmeti od masivnog drveta">
-<meta property="og:description" content="Kutije, šahovski setovi, vješalice i namještaj od masivnog drveta, po narudžbi.">
+<title>Tarraam — izdelki iz masivnega lesa</title>
+<meta name="description" content="Tarraam: šatulje, šahovski kompleti, obešalniki in pohištvo iz masivnega lesa, po naročilu.">
+<meta property="og:title" content="Tarraam — izdelki iz masivnega lesa">
+<meta property="og:description" content="Šatulje, šahovski kompleti, obešalniki in pohištvo iz masivnega lesa, po naročilu.">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,6 +140,14 @@
     .reveal{opacity:1;transform:none;transition:none}
     .media .main img{transition:none}
   }
+  /* language switcher */
+  .nav-right{display:flex;align-items:center;gap:22px}
+  .langs{display:flex;gap:2px}
+  .langs button{background:none;border:0;padding:6px 6px;cursor:pointer;font:600 12px/1 var(--sans);letter-spacing:.08em;color:#fff;opacity:.6;transition:color .3s,opacity .2s}
+  .langs button:hover{opacity:.9}
+  .langs button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  header.solid .langs button{color:var(--ink)}
+  @media (max-width:480px){.nav ul{display:none}.nav-right{gap:0}}
 </style>
 </head>
 <body>
@@ -147,29 +155,37 @@
 <header id="top">
   <div class="wrap nav">
     <a class="logo" href="#">TARRAAM</a>
-    <ul>
-      <li><a href="#radovi">Radovi</a></li>
-      <li><a href="#kako">Kako radimo</a></li>
-      <li><a class="cta" href="#narudzba">Narudžba</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul>
+        <li><a href="#radovi" data-i="nav_works"></a></li>
+        <li><a href="#kako" data-i="nav_how"></a></li>
+        <li><a class="cta" href="#narudzba" data-i="nav_order"></a></li>
+      </ul>
+      <div class="langs" role="group" aria-label="Jezik / Language">
+        <button type="button" data-lang="sl" lang="sl" title="Slovenščina">SL</button>
+        <button type="button" data-lang="en" lang="en" title="English">EN</button>
+        <button type="button" data-lang="bs" lang="bs" title="Bosanski">BS</button>
+        <button type="button" data-lang="sq" lang="sq" title="Shqip">SQ</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <section class="hero">
-  <img src="img/hero.jpg" alt="Otvorena kutija za nakit od oraha s ogledalom, ladicama i vratima za ogrlice" fetchpriority="high">
+  <img src="img/hero.jpg" data-i-alt="hero_alt" alt="" fetchpriority="high">
   <div class="wrap">
-    <h1>Predmeti od masivnog drveta, rađeni po mjeri</h1>
-    <p>Kutije, šahovski setovi, vješalice i namještaj. Svaki komad počinje nacrtom i završava se u radionici, ručno.</p>
-    <a class="btn" href="#radovi">Pogledaj radove</a><a class="btn ghost" href="#narudzba">Pošalji ideju</a>
+    <h1 data-i="hero_h1"></h1>
+    <p data-i="hero_p"></p>
+    <a class="btn" href="#radovi" data-i="hero_b1"></a><a class="btn ghost" href="#narudzba" data-i="hero_b2"></a>
   </div>
 </section>
 
 <section>
   <div class="wrap intro reveal">
-    <h2>Drvo koje se vidi, spojevi koji traju.</h2>
+    <h2 data-i="intro_h2"></h2>
     <div>
-      <p>Tarraam radi s masivnim drvetom: orahom, javorom, hrastom, bukvom i smrekom. Biramo daske po godovima, režemo ih redom i slažemo tako da šara teče kroz cijeli predmet.</p>
-      <p>Prije nego što zarežemo, dobiješ 3D nacrt i vizualizaciju, pa znaš kako će komad izgledati i koliko je velik. Mjere, drvo i završnu obradu prilagođavamo tvom prostoru.</p>
+      <p data-i="intro_p1"></p>
+      <p data-i="intro_p2"></p>
     </div>
   </div>
 </section>
@@ -177,72 +193,72 @@
 <section id="radovi">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2>Radovi</h2>
-      <p>Svaki se može naručiti, u istom ili drugom drvetu i u drugim mjerama.</p>
+      <h2 data-i="works_h2"></h2>
+      <p data-i="works_p"></p>
     </div>
 
     <article class="work reveal">
       <div class="media">
-        <div class="main"><img src="img/kutija.jpg" alt="Zatvorena kutija za nakit od oraha na stolu" loading="lazy"></div>
+        <div class="main"><img src="img/kutija.jpg" data-i-alt="box_alt" alt="" loading="lazy"></div>
         <div class="thumbs">
-          <img src="img/kutija-prstenje.jpg" alt="Pretinac s baršunastim jastučićima za prstenje" loading="lazy">
-          <img src="img/kutija-ladice.jpg" alt="Mesingana dugmad na zaobljenim ladicama" loading="lazy">
+          <img src="img/kutija-prstenje.jpg" data-i-alt="box_t1" alt="" loading="lazy">
+          <img src="img/kutija-ladice.jpg" data-i-alt="box_t2" alt="" loading="lazy">
         </div>
       </div>
       <div>
-        <span class="eyebrow">Orah · baršun · mesing</span>
-        <h3>Kutija za nakit</h3>
-        <p>Mali ormarić za sav nakit na jednom mjestu. Ispod poklopca s ogledalom je pretinac za prstenje koji se zaključava, ispod njega tri ladice, a sa strane se otvaraju dvoja vrata za ogrlice i naušnice.</p>
+        <span class="eyebrow" data-i="box_eb"></span>
+        <h3 data-i="o_box"></h3>
+        <p data-i="box_p"></p>
         <ul class="specs">
-          <li><span>Mjere</span><span>253 × 180 × 197 mm</span></li>
-          <li><span>Drvo</span><span>Masivni orah, uljni lak (svilenkasti mat)</span></li>
-          <li><span>Unutra</span><span>Bež baršun, ogledalo s brušenim ivicama</span></li>
-          <li><span>Okov</span><span>Mesing, bravica s ključem</span></li>
+          <li><span data-i="k_size"></span><span>253 × 180 × 197 mm</span></li>
+          <li><span data-i="k_wood"></span><span data-i="box_wood"></span></li>
+          <li><span data-i="k_inside"></span><span data-i="box_inside"></span></li>
+          <li><span data-i="k_hw"></span><span data-i="box_hw"></span></li>
         </ul>
-        <a class="link" href="#narudzba" data-item="Kutija za nakit">Pitaj za kutiju →</a>
+        <a class="link" href="#narudzba" data-item="box" data-i="box_link"></a>
       </div>
     </article>
 
     <article class="work flip reveal">
       <div class="media">
-        <div class="main"><img src="img/sah.jpg" alt="Šahovske figure od javora i oraha na drvenoj tabli" loading="lazy"></div>
+        <div class="main"><img src="img/sah.jpg" data-i-alt="chess_alt" alt="" loading="lazy"></div>
         <div class="thumbs">
-          <img src="img/sah-kralj.jpg" alt="Kralj od javora i kralj od oraha" loading="lazy">
-          <img src="img/sah-skakac.jpg" alt="Skakač od javora i skakač od oraha" loading="lazy">
+          <img src="img/sah-kralj.jpg" data-i-alt="chess_t1" alt="" loading="lazy">
+          <img src="img/sah-skakac.jpg" data-i-alt="chess_t2" alt="" loading="lazy">
         </div>
       </div>
       <div>
-        <span class="eyebrow">Javor · orah</span>
-        <h3>Šahovski set</h3>
-        <p>Svijetle figure od javora, tamne od oraha, i tabla u istim drvima. Godovi idu uzduž svake figure, pa kralj, dama i skakač imaju šaru koja se ne ponavlja.</p>
+        <span class="eyebrow" data-i="chess_eb"></span>
+        <h3 data-i="o_chess"></h3>
+        <p data-i="chess_p"></p>
         <ul class="specs">
-          <li><span>Figure</span><span>32, javor i orah</span></li>
-          <li><span>Tabla</span><span>Javor i orah, masiv</span></li>
-          <li><span>Završna obrada</span><span>Ulje, mat</span></li>
+          <li><span data-i="k_pieces"></span><span data-i="chess_pieces"></span></li>
+          <li><span data-i="k_board"></span><span data-i="chess_board"></span></li>
+          <li><span data-i="k_finish"></span><span data-i="chess_finish"></span></li>
         </ul>
-        <a class="link" href="#narudzba" data-item="Šahovski set">Pitaj za šahovski set →</a>
+        <a class="link" href="#narudzba" data-item="chess" data-i="chess_link"></a>
       </div>
     </article>
 
     <article class="work reveal">
       <div class="media">
-        <div class="main"><img src="img/vjesalica.jpg" alt="Vješalica od smreke sa živom ivicom i otvorenim kukama na zidu" loading="lazy"></div>
+        <div class="main"><img src="img/vjesalica.jpg" data-i-alt="rack_alt" alt="" loading="lazy"></div>
         <div class="thumbs">
-          <img src="img/vjesalica-detalj.jpg" alt="Preklopna kuka izlazi iz linije daske" loading="lazy">
-          <img src="img/vjesalica-spoj.jpg" alt="Rastavljeni komadi sa skrivenom čeličnom šipkom" loading="lazy">
+          <img src="img/vjesalica-detalj.jpg" data-i-alt="rack_t1" alt="" loading="lazy">
+          <img src="img/vjesalica-spoj.jpg" data-i-alt="rack_t2" alt="" loading="lazy">
         </div>
       </div>
       <div>
-        <span class="eyebrow">Smreka · živa ivica</span>
-        <h3>Vješalica iz jedne daske</h3>
-        <p>Smrekova daska izrezana na 27 komada i složena natrag istim redom. Svaku od 13 kuka preklopiš naprijed kad ti treba; kad je vratiš, nestane u liniji daske.</p>
+        <span class="eyebrow" data-i="rack_eb"></span>
+        <h3 data-i="o_rack"></h3>
+        <p data-i="rack_p"></p>
         <ul class="specs">
-          <li><span>Mjere</span><span>115,2 × 14,3–16,6 × 4 cm</span></li>
-          <li><span>Materijal</span><span>Smreka, bukva, čelik</span></li>
-          <li><span>Završna obrada</span><span>Tikovo ulje, mat</span></li>
-          <li><span>Montaža</span><span>Skrivena francuska letva</span></li>
+          <li><span data-i="k_size"></span><span data-i="rack_size"></span></li>
+          <li><span data-i="k_mat"></span><span data-i="rack_mat"></span></li>
+          <li><span data-i="k_finish"></span><span data-i="rack_finish"></span></li>
+          <li><span data-i="k_mount"></span><span data-i="rack_mount"></span></li>
         </ul>
-        <a class="link" href="#narudzba" data-item="Vješalica iz jedne daske">Pitaj za vješalicu →</a>
+        <a class="link" href="#narudzba" data-item="rack" data-i="rack_link"></a>
       </div>
     </article>
   </div>
@@ -251,13 +267,13 @@
 <section class="board">
   <div class="wrap">
     <figure class="reveal" style="margin:0">
-      <img src="img/vjesalica-daska.jpg" alt="Smrekova daska sa živom ivicom prije rezanja" loading="lazy">
-      <figcaption>Daska za vješalicu prije rezanja: 1200 × 260 × 20 mm.</figcaption>
+      <img src="img/vjesalica-daska.jpg" data-i-alt="board_alt" alt="" loading="lazy">
+      <figcaption data-i="board_cap"></figcaption>
     </figure>
     <div class="reveal">
-      <span class="eyebrow">Iz jedne daske</span>
-      <h2>Nijedna dva komada nisu ista.</h2>
-      <p>Svaka daska ima svoju ivicu i svoje godove. Zato se gotov komad uvijek malo razlikuje od slike, i zato je samo tvoj. Slike na ovoj stranici su vizualizacije iz nacrta.</p>
+      <span class="eyebrow" data-i="board_eb"></span>
+      <h2 data-i="board_h2"></h2>
+      <p data-i="board_p"></p>
     </div>
   </div>
 </section>
@@ -265,14 +281,14 @@
 <section id="kako">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2>Kako radimo</h2>
-      <p>Od fotografije ili skice do gotovog komada na zidu ili stolu.</p>
+      <h2 data-i="nav_how"></h2>
+      <p data-i="how_p"></p>
     </div>
     <div class="steps">
-      <div class="step reveal"><h3>Ideja</h3><p>Pošalji fotografiju, skicu, mjere ili samo opis onoga što ti treba.</p></div>
-      <div class="step reveal"><h3>Nacrt</h3><p>Dobiješ 3D nacrt, vizualizaciju i ponudu, pa zajedno doradimo mjere, drvo i obradu.</p></div>
-      <div class="step reveal"><h3>Izrada</h3><p>Biramo daske, režemo po krojnoj listi, spajamo, brusimo i uljimo.</p></div>
-      <div class="step reveal"><h3>Isporuka</h3><p>Komad stiže spreman za upotrebu, s uputom za montažu i njegu drveta.</p></div>
+      <div class="step reveal"><h3 data-i="s1h"></h3><p data-i="s1p"></p></div>
+      <div class="step reveal"><h3 data-i="s2h"></h3><p data-i="s2p"></p></div>
+      <div class="step reveal"><h3 data-i="s3h"></h3><p data-i="s3p"></p></div>
+      <div class="step reveal"><h3 data-i="s4h"></h3><p data-i="s4p"></p></div>
     </div>
   </div>
 </section>
@@ -280,30 +296,30 @@
 <section id="narudzba">
   <div class="wrap order">
     <div class="reveal">
-      <span class="eyebrow">Narudžba i upit</span>
-      <h2>Reci nam šta ti treba.</h2>
-      <p>Opiši komad, mjere i prostor. Javljamo se s prijedlogom, cijenom i rokom izrade.</p>
+      <span class="eyebrow" data-i="ord_eb"></span>
+      <h2 data-i="ord_h2"></h2>
+      <p data-i="ord_p"></p>
       <div class="contacts" id="contacts"></div>
     </div>
     <form class="reveal" id="form" novalidate>
       <div class="row">
-        <label>Ime<input name="ime" autocomplete="name" required></label>
-        <label>Telefon ili email<input name="kontakt" autocomplete="email" required></label>
+        <label><span data-i="f_name"></span><input name="ime" autocomplete="name" required></label>
+        <label><span data-i="f_contact"></span><input name="kontakt" autocomplete="email" required></label>
       </div>
-      <label>Šta te zanima
+      <label><span data-i="f_what"></span>
         <select name="predmet">
-          <option>Nešto po mjeri</option>
-          <option>Kutija za nakit</option>
-          <option>Šahovski set</option>
-          <option>Vješalica iz jedne daske</option>
+          <option value="custom" data-i="o_custom"></option>
+          <option value="box" data-i="o_box"></option>
+          <option value="chess" data-i="o_chess"></option>
+          <option value="rack" data-i="o_rack"></option>
         </select>
       </label>
-      <label>Opis, mjere, drvo<textarea name="poruka" placeholder="Npr. polica za hodnik, 120 cm široka, hrast..."></textarea></label>
+      <label><span data-i="f_desc"></span><textarea name="poruka" data-i-ph="f_ph"></textarea></label>
       <div class="send">
-        <button class="btn dark" type="submit" data-via="whatsapp">Pošalji na WhatsApp</button>
-        <button class="btn" type="submit" data-via="email" style="border:1px solid var(--line)">Pošalji emailom</button>
+        <button class="btn dark" type="submit" data-via="whatsapp" data-i="f_wa"></button>
+        <button class="btn" type="submit" data-via="email" style="border:1px solid var(--line)" data-i="f_mail"></button>
       </div>
-      <p class="hint" id="hint">Poruka se otvara u tvojoj aplikaciji, gotova za slanje. Fotografije i skice dodaj tamo.</p>
+      <p class="hint" data-i="f_hint"></p>
     </form>
   </div>
 </section>
@@ -311,43 +327,236 @@
 <footer>
   <div class="wrap">
     <span class="logo">TARRAAM</span>
-    <span>Predmeti od masivnog drveta · po narudžbi</span>
+    <span data-i="foot"></span>
     <span>© <span id="year"></span> Tarraam</span>
   </div>
 </footer>
 
 <script>
-  /* ====== UPIŠI SVOJE KONTAKTE OVDJE ======
-     whatsapp: broj u međunarodnom formatu, samo cifre (npr. 387xxxxxxxx)
-     Prazno polje se ne prikazuje na stranici. */
+  /* ====== KONTAKTI ====== */
   const KONTAKT = {
     whatsapp:  "38670604030",
     email:     "babic.velid@tarraam.si",
-    instagram: "tarraam.si",   // samo korisničko ime, bez @
-    mjesto:    ""    // npr. grad
+    instagram: "tarraam.si"
   };
+
+  /* ====== PRIJEVODI: sl (zadano), en, bs, sq ====== */
+  const T = {
+  sl: {
+    title:"Tarraam — izdelki iz masivnega lesa",
+    nav_works:"Izdelki", nav_how:"Kako delamo", nav_order:"Naročilo",
+    hero_alt:"Odprta šatulja za nakit iz oreha z ogledalom, predali in vratci za ogrlice",
+    hero_h1:"Izdelki iz masivnega lesa, narejeni po meri",
+    hero_p:"Šatulje, šahovski kompleti, obešalniki in pohištvo. Vsak kos se začne z načrtom in konča v delavnici, ročno.",
+    hero_b1:"Oglejte si izdelke", hero_b2:"Pošljite idejo",
+    intro_h2:"Les, ki se vidi, spoji, ki trajajo.",
+    intro_p1:"Tarraam dela z masivnim lesom: orehom, javorjem, hrastom, bukvijo in smreko. Deske izbiramo po letnicah, jih režemo po vrsti in sestavljamo tako, da vzorec teče skozi ves izdelek.",
+    intro_p2:"Preden zarežemo, prejmete 3D načrt in vizualizacijo, zato veste, kako bo kos videti in kako velik bo. Mere, les in zaključno obdelavo prilagodimo vašemu prostoru.",
+    works_h2:"Izdelki", works_p:"Vsakega lahko naročite, v istem ali drugem lesu in v drugih merah.",
+    k_size:"Mere", k_wood:"Les", k_inside:"Notranjost", k_hw:"Okovje", k_pieces:"Figure", k_board:"Plošča", k_finish:"Zaključna obdelava", k_mat:"Material", k_mount:"Montaža",
+    box_alt:"Zaprta šatulja za nakit iz oreha na mizi", box_t1:"Predalček z žametnimi blazinicami za prstane", box_t2:"Medeninasti gumbi na zaobljenih predalih",
+    box_eb:"Oreh · žamet · medenina",
+    box_p:"Majhna omarica za ves nakit na enem mestu. Pod pokrovom z ogledalom je predalček za prstane, ki se zaklepa, pod njim trije predali, ob strani pa se odpirajo dvoje vratc za ogrlice in uhane.",
+    box_wood:"Masivni oreh, oljni lak (svilnato mat)", box_inside:"Bež žamet, ogledalo z brušenimi robovi", box_hw:"Medenina, ključavnica s ključem",
+    box_link:"Vprašajte za šatuljo →",
+    chess_alt:"Šahovske figure iz javorja in oreha na leseni plošči", chess_t1:"Kralj iz javorja in kralj iz oreha", chess_t2:"Skakač iz javorja in skakač iz oreha",
+    chess_eb:"Javor · oreh",
+    chess_p:"Svetle figure iz javorja, temne iz oreha, in plošča iz istih vrst lesa. Letnice potekajo vzdolž vsake figure, zato imajo kralj, dama in skakač vzorec, ki se ne ponovi.",
+    chess_pieces:"32, javor in oreh", chess_board:"Javor in oreh, masiva", chess_finish:"Olje, mat",
+    chess_link:"Vprašajte za šahovski komplet →",
+    rack_alt:"Obešalnik iz smreke z živim robom in odprtimi kljukicami na steni", rack_t1:"Zložljiva kljukica izstopi iz linije deske", rack_t2:"Razstavljeni kosi s skrito jekleno palico",
+    rack_eb:"Smreka · živi rob",
+    rack_p:"Smrekova deska, razrezana na 27 kosov in sestavljena nazaj v istem zaporedju. Vsako od 13 kljukic preklopite naprej, ko jo potrebujete; ko jo vrnete, izgine v liniji deske.",
+    rack_size:"115,2 × 14,3–16,6 × 4 cm", rack_mat:"Smreka, bukev, jeklo", rack_finish:"Tikovo olje, mat", rack_mount:"Skrita francoska letev",
+    rack_link:"Vprašajte za obešalnik →",
+    board_alt:"Smrekova deska z živim robom pred rezanjem", board_cap:"Deska za obešalnik pred rezanjem: 1200 × 260 × 20 mm.",
+    board_eb:"Iz ene deske", board_h2:"Nobena dva kosa nista enaka.",
+    board_p:"Vsaka deska ima svoj rob in svoje letnice. Zato se končni izdelek vedno malo razlikuje od slike, in zato je samo vaš. Slike na tej strani so vizualizacije iz načrta.",
+    how_p:"Od fotografije ali skice do končnega kosa na steni ali mizi.",
+    s1h:"Ideja", s1p:"Pošljite fotografijo, skico, mere ali le opis tega, kar potrebujete.",
+    s2h:"Načrt", s2p:"Prejmete 3D načrt, vizualizacijo in ponudbo, nato skupaj dodelamo mere, les in obdelavo.",
+    s3h:"Izdelava", s3p:"Izberemo deske, režemo po razrezni listi, spajamo, brusimo in oljimo.",
+    s4h:"Dostava", s4p:"Kos prispe pripravljen za uporabo, z navodili za montažo in nego lesa.",
+    ord_eb:"Naročilo in povpraševanje", ord_h2:"Povejte nam, kaj potrebujete.",
+    ord_p:"Opišite kos, mere in prostor. Oglasimo se s predlogom, ceno in rokom izdelave.",
+    f_name:"Ime", f_contact:"Telefon ali e-pošta", f_what:"Kaj vas zanima",
+    o_custom:"Nekaj po meri", o_box:"Šatulja za nakit", o_chess:"Šahovski komplet", o_rack:"Obešalnik iz ene deske",
+    f_desc:"Opis, mere, les", f_ph:"Npr. polica za hodnik, široka 120 cm, hrast ...",
+    f_wa:"Pošlji na WhatsApp", f_mail:"Pošlji po e-pošti",
+    f_hint:"Sporočilo se odpre v vaši aplikaciji, pripravljeno za pošiljanje. Fotografije in skice dodajte tam.",
+    foot:"Izdelki iz masivnega lesa · po naročilu",
+    msg:(n,i,m,c)=>`Pozdravljeni, sem ${n}.\nZanima me: ${i}\n\n${m}\n\nKontakt: ${c}`, subj:"Povpraševanje: "
+  },
+  en: {
+    title:"Tarraam — solid wood pieces",
+    nav_works:"Work", nav_how:"How we work", nav_order:"Order",
+    hero_alt:"Open walnut jewellery box with a mirror, drawers and necklace doors",
+    hero_h1:"Solid wood pieces, made to measure",
+    hero_p:"Boxes, chess sets, coat racks and furniture. Every piece starts as a drawing and is finished by hand in the workshop.",
+    hero_b1:"See the work", hero_b2:"Send an idea",
+    intro_h2:"Wood you can see, joints that last.",
+    intro_p1:"Tarraam works in solid wood: walnut, maple, oak, beech and spruce. We choose boards by their grain, cut them in sequence and arrange them so the figure flows through the whole piece.",
+    intro_p2:"Before we cut, you get a 3D drawing and a visualisation, so you know what the piece will look like and how big it is. We adapt the size, wood and finish to your space.",
+    works_h2:"Work", works_p:"Each piece can be ordered, in the same or another wood and in other sizes.",
+    k_size:"Size", k_wood:"Wood", k_inside:"Inside", k_hw:"Hardware", k_pieces:"Pieces", k_board:"Board", k_finish:"Finish", k_mat:"Material", k_mount:"Mounting",
+    box_alt:"Closed walnut jewellery box on a table", box_t1:"Ring compartment with velvet cushions", box_t2:"Brass knobs on rounded drawers",
+    box_eb:"Walnut · velvet · brass",
+    box_p:"A small cabinet for all your jewellery in one place. Under the mirrored lid is a lockable ring compartment, below it three drawers, and two side doors open for necklaces and earrings.",
+    box_wood:"Solid walnut, oil varnish (satin matte)", box_inside:"Beige velvet, bevelled mirror", box_hw:"Brass, lock with key",
+    box_link:"Ask about the box →",
+    chess_alt:"Maple and walnut chess pieces on a wooden board", chess_t1:"Maple king and walnut king", chess_t2:"Maple knight and walnut knight",
+    chess_eb:"Maple · walnut",
+    chess_p:"Light pieces in maple, dark pieces in walnut, and a board in the same woods. The grain runs along each piece, so the king, queen and knight each carry a figure that never repeats.",
+    chess_pieces:"32, maple and walnut", chess_board:"Solid maple and walnut", chess_finish:"Oil, matte",
+    chess_link:"Ask about the chess set →",
+    rack_alt:"Live-edge spruce coat rack with open hooks on a wall", rack_t1:"A folding hook comes out of the line of the board", rack_t2:"Pieces taken apart, with the hidden steel rod",
+    rack_eb:"Spruce · live edge",
+    rack_p:"A spruce board cut into 27 pieces and put back together in the same order. Fold any of the 13 hooks forward when you need it; fold it back and it disappears into the line of the board.",
+    rack_size:"115.2 × 14.3–16.6 × 4 cm", rack_mat:"Spruce, beech, steel", rack_finish:"Teak oil, matte", rack_mount:"Hidden French cleat",
+    rack_link:"Ask about the coat rack →",
+    board_alt:"Live-edge spruce board before cutting", board_cap:"The board for the coat rack before cutting: 1200 × 260 × 20 mm.",
+    board_eb:"From one board", board_h2:"No two pieces are the same.",
+    board_p:"Every board has its own edge and its own grain. That is why the finished piece always differs a little from the picture, and why it is yours alone. The images on this page are visualisations from the drawings.",
+    how_p:"From a photo or a sketch to a finished piece on your wall or table.",
+    s1h:"Idea", s1p:"Send a photo, a sketch, measurements or just a description of what you need.",
+    s2h:"Design", s2p:"You get a 3D drawing, a visualisation and a quote, and together we refine the size, wood and finish.",
+    s3h:"Making", s3p:"We choose the boards, cut to the cutting list, join, sand and oil.",
+    s4h:"Delivery", s4p:"The piece arrives ready to use, with instructions for mounting and caring for the wood.",
+    ord_eb:"Orders and enquiries", ord_h2:"Tell us what you need.",
+    ord_p:"Describe the piece, the size and the space. We'll get back to you with a proposal, a price and a lead time.",
+    f_name:"Name", f_contact:"Phone or email", f_what:"What are you interested in",
+    o_custom:"Something custom", o_box:"Jewellery box", o_chess:"Chess set", o_rack:"Coat rack from a single board",
+    f_desc:"Description, size, wood", f_ph:"E.g. a hallway shelf, 120 cm wide, oak...",
+    f_wa:"Send via WhatsApp", f_mail:"Send by email",
+    f_hint:"The message opens in your app, ready to send. Add photos and sketches there.",
+    foot:"Solid wood pieces · made to order",
+    msg:(n,i,m,c)=>`Hello, I'm ${n}.\nI'm interested in: ${i}\n\n${m}\n\nContact: ${c}`, subj:"Enquiry: "
+  },
+  bs: {
+    title:"Tarraam — predmeti od masivnog drveta",
+    nav_works:"Radovi", nav_how:"Kako radimo", nav_order:"Narudžba",
+    hero_alt:"Otvorena kutija za nakit od oraha s ogledalom, ladicama i vratima za ogrlice",
+    hero_h1:"Predmeti od masivnog drveta, rađeni po mjeri",
+    hero_p:"Kutije, šahovski setovi, vješalice i namještaj. Svaki komad počinje nacrtom i završava se u radionici, ručno.",
+    hero_b1:"Pogledaj radove", hero_b2:"Pošalji ideju",
+    intro_h2:"Drvo koje se vidi, spojevi koji traju.",
+    intro_p1:"Tarraam radi s masivnim drvetom: orahom, javorom, hrastom, bukvom i smrekom. Biramo daske po godovima, režemo ih redom i slažemo tako da šara teče kroz cijeli predmet.",
+    intro_p2:"Prije nego što zarežemo, dobiješ 3D nacrt i vizualizaciju, pa znaš kako će komad izgledati i koliko je velik. Mjere, drvo i završnu obradu prilagođavamo tvom prostoru.",
+    works_h2:"Radovi", works_p:"Svaki se može naručiti, u istom ili drugom drvetu i u drugim mjerama.",
+    k_size:"Mjere", k_wood:"Drvo", k_inside:"Unutra", k_hw:"Okov", k_pieces:"Figure", k_board:"Tabla", k_finish:"Završna obrada", k_mat:"Materijal", k_mount:"Montaža",
+    box_alt:"Zatvorena kutija za nakit od oraha na stolu", box_t1:"Pretinac s baršunastim jastučićima za prstenje", box_t2:"Mesingana dugmad na zaobljenim ladicama",
+    box_eb:"Orah · baršun · mesing",
+    box_p:"Mali ormarić za sav nakit na jednom mjestu. Ispod poklopca s ogledalom je pretinac za prstenje koji se zaključava, ispod njega tri ladice, a sa strane se otvaraju dvoja vrata za ogrlice i naušnice.",
+    box_wood:"Masivni orah, uljni lak (svilenkasti mat)", box_inside:"Bež baršun, ogledalo s brušenim ivicama", box_hw:"Mesing, bravica s ključem",
+    box_link:"Pitaj za kutiju →",
+    chess_alt:"Šahovske figure od javora i oraha na drvenoj tabli", chess_t1:"Kralj od javora i kralj od oraha", chess_t2:"Skakač od javora i skakač od oraha",
+    chess_eb:"Javor · orah",
+    chess_p:"Svijetle figure od javora, tamne od oraha, i tabla u istim drvima. Godovi idu uzduž svake figure, pa kralj, dama i skakač imaju šaru koja se ne ponavlja.",
+    chess_pieces:"32, javor i orah", chess_board:"Javor i orah, masiv", chess_finish:"Ulje, mat",
+    chess_link:"Pitaj za šahovski set →",
+    rack_alt:"Vješalica od smreke sa živom ivicom i otvorenim kukama na zidu", rack_t1:"Preklopna kuka izlazi iz linije daske", rack_t2:"Rastavljeni komadi sa skrivenom čeličnom šipkom",
+    rack_eb:"Smreka · živa ivica",
+    rack_p:"Smrekova daska izrezana na 27 komada i složena natrag istim redom. Svaku od 13 kuka preklopiš naprijed kad ti treba; kad je vratiš, nestane u liniji daske.",
+    rack_size:"115,2 × 14,3–16,6 × 4 cm", rack_mat:"Smreka, bukva, čelik", rack_finish:"Tikovo ulje, mat", rack_mount:"Skrivena francuska letva",
+    rack_link:"Pitaj za vješalicu →",
+    board_alt:"Smrekova daska sa živom ivicom prije rezanja", board_cap:"Daska za vješalicu prije rezanja: 1200 × 260 × 20 mm.",
+    board_eb:"Iz jedne daske", board_h2:"Nijedna dva komada nisu ista.",
+    board_p:"Svaka daska ima svoju ivicu i svoje godove. Zato se gotov komad uvijek malo razlikuje od slike, i zato je samo tvoj. Slike na ovoj stranici su vizualizacije iz nacrta.",
+    how_p:"Od fotografije ili skice do gotovog komada na zidu ili stolu.",
+    s1h:"Ideja", s1p:"Pošalji fotografiju, skicu, mjere ili samo opis onoga što ti treba.",
+    s2h:"Nacrt", s2p:"Dobiješ 3D nacrt, vizualizaciju i ponudu, pa zajedno doradimo mjere, drvo i obradu.",
+    s3h:"Izrada", s3p:"Biramo daske, režemo po krojnoj listi, spajamo, brusimo i uljimo.",
+    s4h:"Isporuka", s4p:"Komad stiže spreman za upotrebu, s uputom za montažu i njegu drveta.",
+    ord_eb:"Narudžba i upit", ord_h2:"Reci nam šta ti treba.",
+    ord_p:"Opiši komad, mjere i prostor. Javljamo se s prijedlogom, cijenom i rokom izrade.",
+    f_name:"Ime", f_contact:"Telefon ili email", f_what:"Šta te zanima",
+    o_custom:"Nešto po mjeri", o_box:"Kutija za nakit", o_chess:"Šahovski set", o_rack:"Vješalica iz jedne daske",
+    f_desc:"Opis, mjere, drvo", f_ph:"Npr. polica za hodnik, 120 cm široka, hrast...",
+    f_wa:"Pošalji na WhatsApp", f_mail:"Pošalji emailom",
+    f_hint:"Poruka se otvara u tvojoj aplikaciji, gotova za slanje. Fotografije i skice dodaj tamo.",
+    foot:"Predmeti od masivnog drveta · po narudžbi",
+    msg:(n,i,m,c)=>`Zdravo, ja sam ${n}.\nZanima me: ${i}\n\n${m}\n\nKontakt: ${c}`, subj:"Upit: "
+  },
+  sq: {
+    title:"Tarraam — punime prej druri masiv",
+    nav_works:"Punimet", nav_how:"Si punojmë", nav_order:"Porosia",
+    hero_alt:"Kuti bizhuterish prej arre e hapur, me pasqyrë, sirtarë dhe dyer për gjerdanë",
+    hero_h1:"Punime prej druri masiv, të bëra me porosi",
+    hero_p:"Kuti, sete shahu, varëse dhe mobilie. Çdo pjesë fillon me një projekt dhe përfundon me dorë në punishte.",
+    hero_b1:"Shikoni punimet", hero_b2:"Dërgoni një ide",
+    intro_h2:"Dru që duket, lidhje që zgjasin.",
+    intro_p1:"Tarraam punon me dru masiv: arre, panjë, lis, ah dhe bredh. Dërrasat i zgjedhim sipas unazave, i presim me radhë dhe i vendosim që vizatimi i drurit të rrjedhë nëpër gjithë pjesën.",
+    intro_p2:"Para se të presim, merrni një projekt 3D dhe një vizualizim, që të dini si do të duket pjesa dhe sa e madhe është. Përmasat, drurin dhe përfundimin ia përshtatim hapësirës suaj.",
+    works_h2:"Punimet", works_p:"Secila mund të porositet, në të njëjtin dru ose në një tjetër dhe në përmasa të tjera.",
+    k_size:"Përmasat", k_wood:"Druri", k_inside:"Brenda", k_hw:"Pajisjet", k_pieces:"Figurat", k_board:"Fusha", k_finish:"Përfundimi", k_mat:"Materiali", k_mount:"Montimi",
+    box_alt:"Kuti bizhuterish prej arre e mbyllur mbi tavolinë", box_t1:"Ndarje me jastëkë kadifeje për unaza", box_t2:"Doreza tunxhi në sirtarë të rrumbullakosur",
+    box_eb:"Arre · kadife · tunxh",
+    box_p:"Një dollap i vogël për të gjitha bizhuteritë në një vend. Nën kapakun me pasqyrë është një ndarje për unaza që kyçet, poshtë saj tre sirtarë, dhe anash hapen dy dyer për gjerdanë dhe vathë.",
+    box_wood:"Arre masive, llak me vaj (mat i mëndafshtë)", box_inside:"Kadife bezhë, pasqyrë me buzë të lëmuara", box_hw:"Tunxh, bravë me çelës",
+    box_link:"Pyesni për kutinë →",
+    chess_alt:"Figura shahu prej panje dhe arre mbi një fushë druri", chess_t1:"Mbret prej panje dhe mbret prej arre", chess_t2:"Kalë prej panje dhe kalë prej arre",
+    chess_eb:"Panjë · arre",
+    chess_p:"Figurat e çelëta prej panje, të errëtat prej arre, dhe fusha prej të njëjtave lloje druri. Unazat e drurit shkojnë përgjatë çdo figure, prandaj mbreti, mbretëresha dhe kali kanë një vizatim që nuk përsëritet.",
+    chess_pieces:"32, panjë dhe arre", chess_board:"Panjë dhe arre, masive", chess_finish:"Vaj, mat",
+    chess_link:"Pyesni për setin e shahut →",
+    rack_alt:"Varëse prej bredhi me buzë natyrale dhe grepa të hapur në mur", rack_t1:"Grepi palosës del nga vija e dërrasës", rack_t2:"Pjesët e çmontuara me shufrën e fshehur prej çeliku",
+    rack_eb:"Bredh · buzë natyrale",
+    rack_p:"Një dërrasë bredhi e prerë në 27 pjesë dhe e bashkuar përsëri në të njëjtën radhë. Secilin nga 13 grepat e palosni përpara kur ju duhet; kur e ktheni, zhduket në vijën e dërrasës.",
+    rack_size:"115,2 × 14,3–16,6 × 4 cm", rack_mat:"Bredh, ah, çelik", rack_finish:"Vaj tiku, mat", rack_mount:"Shirit francez i fshehur",
+    rack_link:"Pyesni për varësen →",
+    board_alt:"Dërrasë bredhi me buzë natyrale para prerjes", board_cap:"Dërrasa për varësen para prerjes: 1200 × 260 × 20 mm.",
+    board_eb:"Nga një dërrasë", board_h2:"Asnjë pjesë nuk është si tjetra.",
+    board_p:"Çdo dërrasë ka buzën dhe unazat e veta. Prandaj pjesa e përfunduar ndryshon gjithmonë pak nga fotografia, dhe prandaj është vetëm e juaja. Fotografitë në këtë faqe janë vizualizime nga projekti.",
+    how_p:"Nga një fotografi ose skicë deri te pjesa e përfunduar në mur ose në tavolinë.",
+    s1h:"Ideja", s1p:"Dërgoni një fotografi, skicë, përmasa ose thjesht një përshkrim të asaj që ju nevojitet.",
+    s2h:"Projekti", s2p:"Merrni një projekt 3D, një vizualizim dhe një ofertë, dhe së bashku përpunojmë përmasat, drurin dhe përfundimin.",
+    s3h:"Prodhimi", s3p:"Zgjedhim dërrasat, presim sipas listës së prerjes, bashkojmë, lëmojmë dhe lyejmë me vaj.",
+    s4h:"Dorëzimi", s4p:"Pjesa vjen gati për përdorim, me udhëzime për montimin dhe kujdesin e drurit.",
+    ord_eb:"Porosi dhe pyetje", ord_h2:"Na tregoni çfarë ju nevojitet.",
+    ord_p:"Përshkruani pjesën, përmasat dhe hapësirën. Ju kthejmë përgjigje me një propozim, çmimin dhe afatin e punimit.",
+    f_name:"Emri", f_contact:"Telefoni ose emaili", f_what:"Çfarë ju intereson",
+    o_custom:"Diçka me porosi", o_box:"Kuti bizhuterish", o_chess:"Set shahu", o_rack:"Varëse nga një dërrasë e vetme",
+    f_desc:"Përshkrimi, përmasat, druri", f_ph:"P.sh. raft për korridor, 120 cm i gjerë, lis...",
+    f_wa:"Dërgo në WhatsApp", f_mail:"Dërgo me email",
+    f_hint:"Mesazhi hapet në aplikacionin tuaj, gati për dërgim. Fotografitë dhe skicat shtojini aty.",
+    foot:"Punime prej druri masiv · me porosi",
+    msg:(n,i,m,c)=>`Përshëndetje, jam ${n}.\nMë intereson: ${i}\n\n${m}\n\nKontakti: ${c}`, subj:"Pyetje: "
+  }
+  };
+
+  const LANGS = Object.keys(T);
+  let L = 'sl';
+  function setLang(l) {
+    if (!T[l]) l = 'sl';
+    L = l; const d = T[l];
+    document.documentElement.lang = l;
+    document.title = d.title;
+    document.querySelectorAll('[data-i]').forEach(e => e.textContent = d[e.dataset.i]);
+    document.querySelectorAll('[data-i-alt]').forEach(e => e.alt = d[e.dataset.iAlt]);
+    document.querySelectorAll('[data-i-ph]').forEach(e => e.placeholder = d[e.dataset.iPh]);
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    const u = new URL(location.href);
+    if (l === 'sl') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+    history.replaceState(null, '', u);
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  // Uvijek se otvara slovenski; drugi jezik samo ako je u linku (?lang=en|bs|sq)
+  setLang(new URLSearchParams(location.search).get('lang') || 'sl');
 
   const icons = {
     whatsapp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"/></svg>',
     email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-    instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
-    mjesto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>'
+    instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>'
   };
   const c = document.getElementById('contacts');
-  const add = (k, href, text) => { if (!KONTAKT[k]) return; const a = document.createElement(href ? 'a' : 'span');
-    if (href) { a.href = href; if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } }
-    a.style.cssText = 'display:flex;gap:12px;align-items:center;font-weight:500;text-decoration:none';
+  const add = (k, href, text) => { const a = document.createElement('a'); a.href = href;
+    if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
     a.innerHTML = icons[k] + '<span></span>'; a.lastChild.textContent = text; c.appendChild(a); };
-  add('whatsapp', 'https://wa.me/' + KONTAKT.whatsapp, '+' + KONTAKT.whatsapp.replace(/^(\d{3})(\d{2})(\d{3})(\d{3})$/, '$1 $2 $3 $4'));
+  add('whatsapp', 'https://wa.me/' + KONTAKT.whatsapp, '+386 70 604 030');
   add('email', 'mailto:' + KONTAKT.email, KONTAKT.email);
   add('instagram', 'https://instagram.com/' + KONTAKT.instagram, '@' + KONTAKT.instagram);
-  add('mjesto', null, KONTAKT.mjesto);
 
-  // Hide send buttons that have no contact behind them
-  document.querySelectorAll('[data-via]').forEach(b => { if (!KONTAKT[b.dataset.via]) b.style.display = 'none'; });
-  if (!KONTAKT.whatsapp && !KONTAKT.email) document.getElementById('hint').textContent = 'Kontakt još nije upisan.';
-
-  // "Pitaj za ..." links preselect the product
+  // "Vprašajte za ..." links preselect the product
   const form = document.getElementById('form');
   document.querySelectorAll('[data-item]').forEach(a => a.addEventListener('click', () => { form.predmet.value = a.dataset.item; }));
 
@@ -356,9 +565,10 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!form.ime.value.trim() || !form.kontakt.value.trim()) { (form.ime.value.trim() ? form.kontakt : form.ime).focus(); return; }
-    const txt = `Zdravo, ja sam ${form.ime.value.trim()}.\nZanima me: ${form.predmet.value}\n\n${form.poruka.value.trim()}\n\nKontakt: ${form.kontakt.value.trim()}`;
+    const item = form.predmet.selectedOptions[0].textContent;
+    const txt = T[L].msg(form.ime.value.trim(), item, form.poruka.value.trim(), form.kontakt.value.trim());
     if (via === 'whatsapp') window.open('https://wa.me/' + KONTAKT.whatsapp + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
-    else location.href = 'mailto:' + KONTAKT.email + '?subject=' + encodeURIComponent('Upit: ' + form.predmet.value) + '&body=' + encodeURIComponent(txt);
+    else location.href = 'mailto:' + KONTAKT.email + '?subject=' + encodeURIComponent(T[L].subj + item) + '&body=' + encodeURIComponent(txt);
   });
 
   // Header background after scrolling past the hero
